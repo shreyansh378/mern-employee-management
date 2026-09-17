@@ -1,0 +1,418 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+/* =========================
+   APP
+========================= */
+
+.app {
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+  text-align: center;
+  padding: 45px 20px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: white;
+}
+
+.screen-title {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.page-header h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.header-subtitle {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.employee-container {
+  width: min(1200px, 94%);
+  margin: 35px auto;
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   SECTION HEADING
+========================= */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.section-heading p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.employee-count {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.employee-table th {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 15px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.employee-table td {
+  padding: 15px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.employee-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.edit-btn,
+.delete-btn,
+.add-btn,
+.cancel-btn,
+.submit-btn,
+.close-btn {
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.edit-btn {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 8px 14px;
+  border-radius: 7px;
+}
+
+.edit-btn:hover {
+  background: #bfdbfe;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 8px 14px;
+  border-radius: 7px;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+.add-button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.add-btn {
+  background: #2563eb;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+.add-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.employee-form {
+  width: min(500px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.form-header h2 {
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.form-header p {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.close-btn {
+  background: #f3f4f6;
+  color: #374151;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  background: #e5e7eb;
+}
+
+/* =========================
+   FORM GROUP
+========================= */
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =========================
+   FORM BUTTONS
+========================= */
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-btn {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 11px 18px;
+  border-radius: 8px;
+}
+
+.cancel-btn:hover {
+  background: #e5e7eb;
+}
+
+.submit-btn {
+  background: #2563eb;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 8px;
+}
+
+.submit-btn:hover {
+  background: #1d4ed8;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+}
+
+/* =========================
+   NO DATA
+========================= */
+
+.no-data {
+  text-align: center;
+  padding: 35px !important;
+  color: #6b7280;
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.error-message {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.error-message button {
+  border: none;
+  background: #b91c1c;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+  .page-header {
+    padding: 32px 15px;
+  }
+
+  .page-header h1 {
+    font-size: 27px;
+  }
+
+  .employee-container {
+    width: 94%;
+    padding: 18px;
+    margin-top: 22px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .employee-count {
+    width: 100%;
+    text-align: center;
+  }
+
+  .add-button-container {
+    justify-content: stretch;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  .employee-table {
+    min-width: 650px;
+  }
+
+  .employee-form {
+    padding: 22px;
+  }
+
+  .form-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .form-buttons button {
+    width: 100%;
+  }
+
+  .error-message {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .error-message button {
+    width: 100%;
+  }
+}
